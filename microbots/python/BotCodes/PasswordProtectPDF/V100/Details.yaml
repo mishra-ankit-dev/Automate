@@ -1,0 +1,23 @@
+name: PasswordProtectPDF
+technology: python
+description: Password protect a PDF file during or after conversion from Word.
+version: 1.0.0
+developers: []
+added_by: 2
+unique_full_name: PasswordProtectPDF__V1_0_0
+inputs:
+- name: pdfPath
+  type: string
+  default_value: NA
+  description: null
+- name: password
+  type: string
+  default_value: NA
+  description: null
+outputs:
+- name: protectedPdfPath
+  type: string
+  description: null
+dependencies: []
+authors: []
+errors: []
