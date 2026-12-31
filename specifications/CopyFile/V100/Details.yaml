@@ -1,24 +1,28 @@
 name: CopyFile
-description: Copy File from source to target directory
+description: Copies a file of the run workspace into a target folder of the workspace
 category: FILE
 version: 1.0.0
 inputs:
 - name: sourceFilePath
   type: string
   default_value: NA
-  description: Path of the source file
+  description: Path of the source file, relative to the run workspace (/work/data)
 - name: targetFolderPath
   type: string
   default_value: NA
-  description: Path of the target folder
+  description: Path of the target folder, relative to the run workspace (/work/data);
+    created if missing
 outputs:
 - name: status
   type: string
   description: Status of the process execution
+- name: copiedFilePath
+  type: string
+  description: Path of the new copy, relative to the run workspace (/work/data)
 dependencies:
-- name: os
+- name: shutil
   type: module
-  description: Package to interact with system OS
+  description: Standard library file copy
 authors:
 - name: Ankit Mishra
   email: amishm766@gmail.com
@@ -27,4 +31,13 @@ errors:
 - message: FILE_NOT_FOUND
   code: X000000000
   description: Source file is not found
-added_by: 1
+- message: TARGET_NOT_A_FOLDER
+  code: X000000002
+  description: The target path is an existing file
+- message: SAME_FILE
+  code: X000000003
+  description: Source and target are the same file
+- message: INVALID_PATH
+  code: X000000001
+  description: A path is absolute, contains '..' or otherwise leaves the workspace
+added_by: 2
