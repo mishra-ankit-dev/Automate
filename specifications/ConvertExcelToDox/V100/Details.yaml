@@ -1,0 +1,40 @@
+name: ConvertExcelToDox
+description: Converts the sheets of an Excel (.xlsx) file of the run workspace into
+  one Word (.docx) file
+category: FILE
+version: 1.0.0
+inputs:
+- name: excelPath
+  type: string
+  default_value: NA
+  description: Path of the excel file, relative to the run workspace (/work/data)
+outputs:
+- name: docxPath
+  type: string
+  description: Path of the Word file created next to the excel file (same name, .docx),
+    relative to the run workspace (/work/data)
+dependencies:
+- name: openpyxl
+  type: module
+  description: Reads .xlsx files (baked into the sandbox image)
+- name: python-docx
+  type: module
+  description: Writes .docx files (baked into the sandbox image)
+authors:
+- name: Ankit
+  email: mishra.ankit@bcg.com
+  phone: '9713490290'
+errors:
+- message: FILE_NOT_FOUND
+  code: X00000000000
+  description: Excel file not found
+- message: INVALID_EXCEL
+  code: X00000000002
+  description: The file is not a readable .xlsx workbook
+- message: EXCEL_TOO_LARGE
+  code: X00000000004
+  description: The workbook has more than 20000 cells in total
+- message: INVALID_PATH
+  code: X000000001
+  description: A path is absolute, contains '..' or otherwise leaves the workspace
+added_by: 1
