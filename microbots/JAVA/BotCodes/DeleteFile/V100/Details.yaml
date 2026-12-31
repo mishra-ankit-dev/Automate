@@ -34,6 +34,7 @@ errors:
 - message: NOT_A_FILE
   code: X000000004
   description: The path is a folder, not a file
-- message: INVALID_PATH
+- message: invalid_path
   code: X000000001
-  description: A path is absolute, contains '..' or otherwise leaves the workspace
+  description: 'Framework error: a path is absolute, contains ''..'' or otherwise
+    leaves the workspace'
