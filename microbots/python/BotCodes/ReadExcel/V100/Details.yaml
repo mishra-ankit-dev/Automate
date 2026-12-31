@@ -3,7 +3,7 @@ technology: python
 description: Reads content of the excel file
 version: 1.0.0
 developers: []
-added_by: 1
+added_by: 2
 unique_full_name: ReadExcel__V1_0_0
 inputs:
 - name: excelFileName
@@ -13,21 +13,23 @@ inputs:
 - name: folderPath
   type: string
   default_value: NA
-  description: Path of the folder where excel is present
+  description: Path of the folder where the excel file is present, relative to the
+    run workspace (/work/data) ('.' is the workspace root)
 outputs:
 - name: status
   type: string
-  description: Status of the process execution.
+  description: Status of the process execution
 - name: data
-  type: Table
-  description: Content of the excel file
+  type: array
+  description: 'Rows of the first sheet: a list of rows, each a list of cell values
+    (text, number, boolean or null; dates as ISO text)'
+- name: rowCount
+  type: number
+  description: Number of rows returned
 dependencies:
-- name: os
+- name: openpyxl
   type: module
-  description: package required to interact with system OS
-- name: os
-  type: module
-  description: package required to interact with system OS
+  description: Reads .xlsx files (baked into the sandbox image)
 authors:
 - name: Ankit Mishra
   email: amishm766@gmail.com
@@ -39,3 +41,12 @@ errors:
 - message: FOLDER_NOT_FOUND
   code: X10000000000
   description: Folder is not present
+- message: INVALID_EXCEL
+  code: X00000000002
+  description: The file is not a readable .xlsx workbook
+- message: DATA_TOO_LARGE
+  code: X00000000003
+  description: The sheet does not fit into the 256 KiB output limit
+- message: INVALID_PATH
+  code: X000000001
+  description: A path is absolute, contains '..' or otherwise leaves the workspace
