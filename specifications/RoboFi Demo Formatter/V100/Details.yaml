@@ -1,0 +1,17 @@
+name: RoboFi Demo Formatter
+description: 'Demo: formats a number as text'
+category: FILE
+version: 1.0.0
+inputs:
+- name: value
+  type: number
+  default_value: '0'
+  description: Number to format
+outputs:
+- name: text
+  type: string
+  description: 'Result: <value>'
+dependencies: []
+authors: []
+errors: []
+added_by: 1
