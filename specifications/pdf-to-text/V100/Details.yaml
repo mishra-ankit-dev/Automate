@@ -1,0 +1,17 @@
+name: pdf-to-text
+description: Convert a PDF to plain text
+category: FILE
+version: 1.0.0
+inputs:
+- name: path
+  type: path
+  default_value: /tmp/x
+  description: /tmp/x
+outputs:
+- name: text
+  type: string
+  description: /tmp/x
+dependencies: []
+authors: []
+errors: []
+added_by: 2
