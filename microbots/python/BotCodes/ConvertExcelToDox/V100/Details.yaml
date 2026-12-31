@@ -3,23 +3,39 @@ technology: python
 description: dfghjk
 version: 1.0.0
 developers: []
-added_by: 1
-unique_full_name: ConvertExcelToWord__V1_0_0
+added_by: 2
+unique_full_name: ConvertExcelToDox__V1_0_0
 inputs:
 - name: excelPath
   type: string
   default_value: NA
-  description: File of the excel path
+  description: Path of the excel file, relative to the run workspace (/work/data)
 outputs:
 - name: docxPath
   type: string
-  description: output file path
+  description: Path of the Word file created next to the excel file (same name, .docx),
+    relative to the run workspace (/work/data)
 dependencies:
-- name: os
-  type: string
-  description: os package
+- name: openpyxl
+  type: module
+  description: Reads .xlsx files (baked into the sandbox image)
+- name: python-docx
+  type: module
+  description: Writes .docx files (baked into the sandbox image)
 authors:
 - name: Ankit
   email: mishra.ankit@bcg.com
   phone: '9713490290'
-errors: []
+errors:
+- message: FILE_NOT_FOUND
+  code: X00000000000
+  description: Excel file not found
+- message: INVALID_EXCEL
+  code: X00000000002
+  description: The file is not a readable .xlsx workbook
+- message: EXCEL_TOO_LARGE
+  code: X00000000004
+  description: The workbook has more than 20000 cells in total
+- message: INVALID_PATH
+  code: X000000001
+  description: A path is absolute, contains '..' or otherwise leaves the workspace
