@@ -39,6 +39,7 @@ errors:
 - message: INVALID_PASSWORD
   code: X00000000008
   description: The password is empty or longer than 128 characters
-- message: INVALID_PATH
+- message: invalid_path
   code: X000000001
-  description: A path is absolute, contains '..' or otherwise leaves the workspace
+  description: 'Framework error: a path is absolute, contains ''..'' or otherwise
+    leaves the workspace'
