@@ -1,6 +1,6 @@
 name: RoboFi Demo Formatter
 technology: python
-description: 'Demo microbot: formats a number as text'
+description: 'Demo microbot: formats a number as text (Result: <value>)'
 version: 1.0.0
 developers: []
 added_by: 2
