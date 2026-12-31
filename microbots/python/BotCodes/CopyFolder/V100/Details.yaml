@@ -3,33 +3,43 @@ technology: python
 description: Copies folder from one location to another
 version: 1.0.0
 developers: []
-added_by: 1
+added_by: 2
 unique_full_name: CopyFolder__V1_0_0
 inputs:
 - name: sourceFolderPath
   type: string
   default_value: NA
-  description: Path of the source folder.
+  description: Path of the folder to copy, relative to the run workspace (/work/data)
 - name: destinationFolderPath
   type: string
   default_value: NA
-  description: Path of the destination folder path.
+  description: Path of the folder receiving the copy, relative to the run workspace
+    (/work/data); created if missing, existing files are overwritten
 outputs:
 - name: status
   type: string
-  description: Status of the process execution.
+  description: Status of the process execution
+- name: copiedFiles
+  type: number
+  description: Number of files copied
 dependencies:
-- name: os
+- name: shutil
   type: module
-  description: Module required to interact with system OS.
+  description: Standard library file copy
 authors:
 - name: Ankit Mishra.
   email: amishm766@gmail.com
   phone: '9713490290'
 errors:
-- message: FOLDER_NOT_FOUND
+- message: SOURCE_FOLDER_NOT_FOUND
   code: X00000000000
-  description: Source folder is not found.
-- message: FOLDER_NOT_FOUND
-  code: X10000000000
-  description: Target folder is not found.
+  description: Source folder is not found
+- message: DESTINATION_INSIDE_SOURCE
+  code: X10000000001
+  description: The destination is the source or lies inside it
+- message: TARGET_NOT_A_FOLDER
+  code: X10000000002
+  description: The destination path is an existing file
+- message: INVALID_PATH
+  code: X000000001
+  description: A path is absolute, contains '..' or otherwise leaves the workspace
