@@ -1,6 +1,6 @@
 name: RoboFi Demo Adder
 technology: python
-description: 'Demo microbot: adds two numbers'
+description: 'Demo microbot: adds two numbers (rounded, validated)'
 version: 1.0.0
 developers: []
 added_by: 2
