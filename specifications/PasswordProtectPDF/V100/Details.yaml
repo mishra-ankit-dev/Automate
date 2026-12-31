@@ -1,21 +1,43 @@
 name: PasswordProtectPDF
-description: Password protect a PDF file during or after conversion from Word.
+description: 'Encrypts a PDF file of the run workspace with a password (AES-256).
+  The password is SENSITIVE: it is never logged, echoed or returned in outputs.'
 category: FILE
 version: 1.0.0
 inputs:
 - name: pdfPath
   type: string
   default_value: NA
-  description: null
+  description: Path of the PDF file to protect, relative to the run workspace (/work/data)
 - name: password
   type: string
   default_value: NA
-  description: null
+  description: 'SENSITIVE: password required to open the protected PDF. Never logged
+    or echoed by the bot; avoid literal values in workflows that are shared or exported'
 outputs:
 - name: protectedPdfPath
   type: string
-  description: null
-dependencies: []
+  description: Path of the encrypted copy (same name with _protected before .pdf),
+    relative to the run workspace (/work/data)
+dependencies:
+- name: pypdf
+  type: module
+  description: Reads and encrypts PDF files (baked into the sandbox image, AES needs
+    cryptography)
 authors: []
-errors: []
+errors:
+- message: FILE_NOT_FOUND
+  code: X00000000000
+  description: PDF file not found
+- message: INVALID_PDF
+  code: X00000000006
+  description: The file is not a readable PDF
+- message: PDF_ALREADY_ENCRYPTED
+  code: X00000000007
+  description: The PDF is already password protected
+- message: INVALID_PASSWORD
+  code: X00000000008
+  description: The password is empty or longer than 128 characters
+- message: INVALID_PATH
+  code: X000000001
+  description: A path is absolute, contains '..' or otherwise leaves the workspace
 added_by: 2
