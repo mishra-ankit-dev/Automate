@@ -40,6 +40,7 @@ errors:
 - message: SAME_FILE
   code: X000000003
   description: Source and target are the same file
-- message: INVALID_PATH
+- message: invalid_path
   code: X000000001
-  description: A path is absolute, contains '..' or otherwise leaves the workspace
+  description: 'Framework error: a path is absolute, contains ''..'' or otherwise
+    leaves the workspace'
