@@ -1,5 +1,5 @@
 name: ConvertExcelToWord
-description: Converts an excel file to Word, keeping every sheet
+description: Converts an excel file to Word
 category: FILE
 version: 1.0.0
 inputs:
@@ -20,4 +20,4 @@ authors:
   email: mishra.ankit@bcg.com
   phone: '9713490290'
 errors: []
-added_by: 2
+added_by: 1
