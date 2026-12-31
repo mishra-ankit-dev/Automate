@@ -1,0 +1,19 @@
+name: RoboFi Demo Formatter
+technology: python
+description: 'Demo microbot: formats a number as text'
+version: 1.0.0
+developers: []
+added_by: 2
+unique_full_name: RoboFi Demo Formatter__V1_0_0
+inputs:
+- name: value
+  type: number
+  default_value: '0'
+  description: Number to format
+outputs:
+- name: text
+  type: string
+  description: 'Result: <value>'
+dependencies: []
+authors: []
+errors: []
