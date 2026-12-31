@@ -36,6 +36,7 @@ errors:
 - message: EXCEL_TOO_LARGE
   code: X00000000004
   description: The workbook has more than 20000 cells in total
-- message: INVALID_PATH
+- message: invalid_path
   code: X000000001
-  description: A path is absolute, contains '..' or otherwise leaves the workspace
+  description: 'Framework error: a path is absolute, contains ''..'' or otherwise
+    leaves the workspace'
