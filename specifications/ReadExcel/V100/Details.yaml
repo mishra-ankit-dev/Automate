@@ -44,7 +44,8 @@ errors:
 - message: DATA_TOO_LARGE
   code: X00000000003
   description: The sheet does not fit into the 256 KiB output limit
-- message: INVALID_PATH
+- message: invalid_path
   code: X000000001
-  description: A path is absolute, contains '..' or otherwise leaves the workspace
-added_by: 1
+  description: 'Framework error: a path is absolute, contains ''..'' or otherwise
+    leaves the workspace'
+added_by: 2
