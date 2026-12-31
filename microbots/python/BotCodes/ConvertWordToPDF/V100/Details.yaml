@@ -3,29 +3,22 @@ technology: python
 description: ConvertWordToPDF
 version: 1.0.0
 developers: []
-added_by: 1
+added_by: 2
 unique_full_name: ConvertWordToPDF__V1_0_0
 inputs:
 - name: sourceFolderPath
   type: string
   default_value: NA
-  description: Path of the folder where word file is present
+  description: Path of the folder where the word file is present, relative to the
+    run workspace (/work/data)
 - name: wordFileName
   type: string
   default_value: NA
-  description: Name of the word file to be read
-- name: wordFileName
-  type: string
-  default_value: NA
-  description: Name of the word file to be read
-- name: a
-  type: a
-  default_value: a
-  description: a
+  description: Name of the word file to be converted
 outputs:
 - name: pdfFilePath
   type: string
-  description: File path of the PDF file created
+  description: Path of the PDF file created, relative to the run workspace (/work/data)
 - name: status
   type: string
   description: Status of the process execution
@@ -34,4 +27,7 @@ authors:
 - name: Ankit Mishra
   email: amishm766@gmail.com
   phone: '9713490290'
-errors: []
+errors:
+- message: NOT_IMPLEMENTED
+  code: X00000000005
+  description: No Word renderer is available in the sandbox
