@@ -43,6 +43,7 @@ errors:
 - message: WORKSPACE_ROOT_PROTECTED
   code: X10000000004
   description: The workspace root itself cannot be deleted
-- message: INVALID_PATH
+- message: invalid_path
   code: X000000001
-  description: A path is absolute, contains '..' or otherwise leaves the workspace
+  description: 'Framework error: a path is absolute, contains ''..'' or otherwise
+    leaves the workspace'
