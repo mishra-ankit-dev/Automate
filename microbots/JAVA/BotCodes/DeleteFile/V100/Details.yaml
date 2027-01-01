@@ -3,7 +3,7 @@ technology: JAVA
 description: Deletes a file from given location
 version: 1.0.0
 developers: []
-added_by: 2
+added_by: 1
 unique_full_name: DeleteFile__V1_0_0
 inputs:
 - name: fileNameToBeDeleted
