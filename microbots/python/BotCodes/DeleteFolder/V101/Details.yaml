@@ -3,7 +3,7 @@ technology: python
 description: Deletes a folder from a parent folder
 version: 1.0.1
 developers: []
-added_by: 2
+added_by: 1
 unique_full_name: DeleteFolder__V1_0_1
 inputs:
 - name: sourceFolderPath
